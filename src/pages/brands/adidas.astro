@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import ModelCard from '../../components/ModelCard.astro';
+import brandsData from '../../data/brands.json';
+
+const brand = brandsData.brands.find(b => b.slug === 'adidas')!;
+---
+<BaseLayout title="Adidas Shoe Size Guide — All Models (2026)" description="Adidas sizing guide for all popular models. Find out if Superstar, Samba, Ultraboost, Stan Smith, and Gazelle run true to size, big, or small.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Brands", href: "/brands/adidas/"},
+      {label: "Adidas", href: "/brands/adidas/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Adidas Shoe Size Guide</h1>
+    <p class="text-gray-600 mb-8">{brand.generalFit}</p>
+
+    <!-- General Fit Info -->
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">Adidas Sizing Overview</p>
+      <ul class="mt-2 space-y-1 text-gray-700 text-sm">
+        <li><strong>Size System:</strong> {brand.sizeSystem}</li>
+        <li><strong>Width Options:</strong> {brand.widthOptions.join(', ')}</li>
+        <li><strong>Models Covered:</strong> {brand.models.length}</li>
+      </ul>
+    </div>
+
+    <!-- Model Cards -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">All Adidas Models</h2>
+    <div class="grid md:grid-cols-2 gap-4 mb-10">
+      {brand.models.map(model => (
+        <ModelCard brandSlug={brand.slug} model={model} />
+      ))}
+    </div>
+
+    <!-- Width Options -->
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Adidas Width Options</h2>
+      <p class="text-gray-600 mb-4">Adidas offers limited width options compared to brands like New Balance:</p>
+      <div class="grid grid-cols-2 gap-3">
+        {brand.widthOptions.map(width => (
+          <div class="bg-gray-50 rounded-lg p-3 text-center border">
+            <span class="font-medium text-gray-900">{width}</span>
+          </div>
+        ))}
+      </div>
+      <p class="text-sm text-gray-500 mt-3">Wide options are only available on select running models.</p>
+    </div>
+
+    <!-- Pro Tips -->
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Adidas Sizing Pro Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Adidas lifestyle shoes (Superstar, Stan Smith) almost always run 0.5 big — size down.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Ultraboost and other Primeknit shoes run true to size because the knit adapts to your foot.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Adidas uses EU/UK sizing natively. Their US sizes are converted from UK, which can cause slight inconsistencies.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>The Samba is one of the most popular shoes right now — it runs slightly big, consider half size down.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <a href="/shoe-size-chart/mens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Full conversion table</span>
+      </a>
+      <a href="/brands/nike/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Nike Size Guide</span>
+        <span class="block text-sm text-gray-500 mt-1">Compare with Nike fit</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

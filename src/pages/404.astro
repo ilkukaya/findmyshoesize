@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page Not Found — FindMyShoeSize" description="The page you're looking for doesn't exist. Try our shoe size charts and converter instead.">
+  <div class="max-w-3xl mx-auto px-4 py-20 text-center">
+    <h1 class="text-6xl font-bold text-gray-300 mb-4">404</h1>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Page Not Found</h2>
+    <p class="text-gray-600 mb-8">Looks like this page walked away. Try one of these instead:</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+      <a href="/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Home</span>
+        <span class="block text-sm text-gray-500 mt-1">Size converter & guides</span>
+      </a>
+      <a href="/shoe-size-chart/mens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">US, UK, EU conversion</span>
+      </a>
+      <a href="/shoe-size-chart/womens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Women's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">US, UK, EU conversion</span>
+      </a>
+      <a href="/brands/nike/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Brand Guides</span>
+        <span class="block text-sm text-gray-500 mt-1">Nike, Adidas & more</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

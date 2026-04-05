@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://findmyshoesize.netlify.app/sitemap-index.xml

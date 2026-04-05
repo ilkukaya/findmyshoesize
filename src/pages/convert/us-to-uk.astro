@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import ConverterWidget from '../../components/ConverterWidget.astro';
+import conversionData from '../../data/conversion-tables.json';
+---
+<BaseLayout title="US to UK Shoe Size Chart & Converter (2026)" description="Convert US shoe sizes to UK sizes for men and women. Simple rule: men's UK is US minus 1, women's UK is US minus 2. Full chart included.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Converters", href: "/convert/us-to-uk/"},
+      {label: "US to UK", href: "/convert/us-to-uk/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">US to UK Shoe Size Converter</h1>
+    <p class="text-gray-600 mb-8">Convert US shoe sizes to UK sizes. For men, UK sizes are roughly 1 size smaller than US. For women, UK sizes are about 2 sizes smaller than US.</p>
+
+    <!-- Mini Converter -->
+    <div class="mb-10">
+      <ConverterWidget />
+    </div>
+
+    <!-- Quick Rule -->
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">Quick Rule</p>
+      <ul class="mt-2 space-y-1 text-gray-700">
+        <li><strong>Men's:</strong> UK = US - 1 (e.g., US 10 = UK 9)</li>
+        <li><strong>Women's:</strong> UK = US - 2 (e.g., US 8 = UK 6)</li>
+      </ul>
+    </div>
+
+    <!-- Gender Tabs -->
+    <div class="mb-6">
+      <div class="flex border-b border-gray-200" id="gender-tabs">
+        <button class="px-6 py-3 font-medium text-[#1a73e8] border-b-2 border-[#1a73e8]" data-tab="mens">Men's</button>
+        <button class="px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="womens">Women's</button>
+      </div>
+    </div>
+
+    <!-- Men's Table -->
+    <div id="tab-mens">
+      <SizeTable
+        data={conversionData.mens}
+        columns={[
+          {key: "us", label: "US"},
+          {key: "uk", label: "UK"},
+          {key: "eu", label: "EU"},
+          {key: "cm", label: "CM"}
+        ]}
+        title="Men's US to UK Size Chart"
+      />
+    </div>
+
+    <!-- Women's Table -->
+    <div id="tab-womens" class="hidden">
+      <SizeTable
+        data={conversionData.womens}
+        columns={[
+          {key: "us", label: "US"},
+          {key: "uk", label: "UK"},
+          {key: "eu", label: "EU"},
+          {key: "cm", label: "CM"}
+        ]}
+        title="Women's US to UK Size Chart"
+      />
+    </div>
+
+    <!-- Tips -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">US to UK Conversion Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>UK and US sizes use the same increments (half sizes), so the offset stays consistent.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Some British brands (Dr. Martens, Clarks) only offer whole UK sizes — round down if between.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Australian sizes are the same as US sizes for men, and UK sizes for women.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Conversions -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Related Conversions</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <a href="/convert/uk-to-us/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">UK to US</span>
+        </a>
+        <a href="/convert/us-to-eu/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">US to EU</span>
+        </a>
+        <a href="/convert/jp-to-us/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">JP to US</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#gender-tabs button');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach(t => {
+          t.classList.remove('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+          t.classList.add('text-gray-500');
+        });
+        tab.classList.add('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+        tab.classList.remove('text-gray-500');
+        document.getElementById('tab-mens')!.classList.toggle('hidden', target !== 'mens');
+        document.getElementById('tab-womens')!.classList.toggle('hidden', target !== 'womens');
+      });
+    });
+  </script>
+</BaseLayout>

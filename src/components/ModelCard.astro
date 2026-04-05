@@ -1,0 +1,35 @@
+---
+interface Props {
+  brandSlug: string;
+  model: {
+    slug: string;
+    name: string;
+    fit: string;
+    fitDetail: string;
+  };
+}
+
+const { brandSlug, model } = Astro.props;
+
+// Determine badge color based on fit value
+const fitLower = model.fit.toLowerCase();
+let badgeClasses = 'bg-green-100 text-green-800'; // default: TTS
+if (fitLower.includes('big') || fitLower.includes('large')) {
+  badgeClasses = 'bg-orange-100 text-orange-800';
+} else if (fitLower.includes('small') || fitLower.includes('narrow') || fitLower.includes('tight')) {
+  badgeClasses = 'bg-red-100 text-red-800';
+}
+---
+
+<a
+  href={`/brands/${brandSlug}/${model.slug}/`}
+  class="block border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow bg-white"
+>
+  <div class="flex items-start justify-between gap-3 mb-2">
+    <h3 class="text-base font-semibold text-gray-900">{model.name}</h3>
+    <span class={`text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${badgeClasses}`}>
+      {model.fit}
+    </span>
+  </div>
+  <p class="text-sm text-gray-600">{model.fitDetail}</p>
+</a>

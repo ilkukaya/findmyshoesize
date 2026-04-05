@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import conversionData from '../../data/conversion-tables.json';
+---
+<BaseLayout title="Kids' Shoe Size Chart by Age — US, UK, EU Sizes (2026)" description="Kids' shoe size chart organized by age group. Convert between US, UK, EU sizes for children ages 2-12. Includes foot length in cm.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Shoe Size Charts", href: "/shoe-size-chart/mens/"},
+      {label: "Kids'", href: "/shoe-size-chart/kids/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Kids' Shoe Size Chart by Age</h1>
+    <p class="text-gray-600 mb-8">Find the right shoe size for your child based on their age group. Keep in mind that children's feet grow quickly — measure every 2-3 months and allow about a thumb's width of room at the toe for growth.</p>
+
+    <SizeTable
+      data={conversionData.kids}
+      columns={[
+        {key: "age", label: "Age"},
+        {key: "us", label: "US"},
+        {key: "uk", label: "UK"},
+        {key: "eu", label: "EU"},
+        {key: "cm", label: "CM"}
+      ]}
+      title="Kids' Size Conversion Table (Ages 2-12)"
+    />
+
+    <!-- Tips -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Kids' Shoe Sizing Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Children's feet grow about 1-2 sizes per year. Re-measure every few months.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Leave about a thumb's width (1 cm) of room at the front of the shoe for growth.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Measure feet at the end of the day when they are slightly larger.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Always measure both feet — one foot is often slightly larger than the other.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Links -->
+    <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <a href="/shoe-size-chart/toddler/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Toddler & Baby Sizes</span>
+        <span class="block text-sm text-gray-500 mt-1">Ages 0-24 months</span>
+      </a>
+      <a href="/shoe-size-chart/mens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Adult men's sizes</span>
+      </a>
+      <a href="/shoe-size-chart/womens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Women's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Adult women's sizes</span>
+      </a>
+      <a href="/guides/how-to-measure-shoe-size/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">How to Measure</span>
+        <span class="block text-sm text-gray-500 mt-1">Step-by-step guide</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

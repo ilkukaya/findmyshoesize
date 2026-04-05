@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import conversionData from '../../data/conversion-tables.json';
+---
+<BaseLayout title="Men's Shoe Size Chart — US, UK, EU, JP Conversion Table (2026)" description="Complete men's shoe size conversion chart. Convert between US, UK, EU, JP, and CM sizes instantly. Includes foot length measurements in cm and inches.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Shoe Size Charts", href: "/shoe-size-chart/mens/"},
+      {label: "Men's", href: "/shoe-size-chart/mens/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Men's Shoe Size Chart</h1>
+    <p class="text-gray-600 mb-8">Use this chart to convert between men's shoe sizes across US, UK, EU, Japan, and centimeter systems. Foot length in cm and inches is included for accuracy — measure your foot at home and match it to the chart below.</p>
+
+    <SizeTable
+      data={conversionData.mens}
+      columns={[
+        {key: "us", label: "US"},
+        {key: "uk", label: "UK"},
+        {key: "eu", label: "EU"},
+        {key: "jp", label: "JP"},
+        {key: "cm", label: "CM"},
+        {key: "inches", label: "Inches"}
+      ]}
+      title="Men's Size Conversion Table"
+    />
+
+    <!-- Tips -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">How to Use This Chart</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] mt-1 font-bold">1.</span>
+          <span>Measure your foot length in centimeters by standing on paper and tracing from heel to longest toe.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] mt-1 font-bold">2.</span>
+          <span>Find your measurement in the CM or Inches column.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] mt-1 font-bold">3.</span>
+          <span>Read across to find your size in US, UK, EU, or JP.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] mt-1 font-bold">4.</span>
+          <span>If you are between sizes, round up for a comfortable fit or check our brand-specific guides for detailed advice.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Links -->
+    <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <a href="/shoe-size-chart/womens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Women's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">US, UK, EU, JP conversion</span>
+      </a>
+      <a href="/shoe-size-chart/mens-to-womens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's to Women's Conversion</span>
+        <span class="block text-sm text-gray-500 mt-1">The 1.5 size difference explained</span>
+      </a>
+      <a href="/convert/us-to-eu/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">US to EU Converter</span>
+        <span class="block text-sm text-gray-500 mt-1">Quick conversion tool</span>
+      </a>
+      <a href="/brands/nike/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Brand Fit Guides</span>
+        <span class="block text-sm text-gray-500 mt-1">Nike, Adidas, NB & more</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,404 @@
+{
+  "brands": [
+    {
+      "slug": "nike",
+      "name": "Nike",
+      "logo": "/images/brands/nike.svg",
+      "generalFit": "Nike generally runs true to size for most models, but some lifestyle shoes like Air Force 1 run about 0.5 size large.",
+      "sizeSystem": "US-based",
+      "widthOptions": ["Standard (D)", "Wide (2E)", "Extra Wide (4E)"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "air-force-1",
+          "name": "Nike Air Force 1",
+          "fit": "runs_big",
+          "fitDetail": "Runs approximately 0.5 size big. Most buyers recommend sizing down half a size.",
+          "fitScore": -0.5,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "widthAvailable": ["Standard", "Wide"],
+          "amazonAsin": "B000AN1BSY",
+          "popularSizes": ["US 8", "US 9", "US 10", "US 11"],
+          "tips": [
+            "Size down 0.5 from your true size",
+            "The leather upper does NOT stretch much",
+            "Wide foot? Go true to size instead of sizing down",
+            "Low and Mid versions fit the same"
+          ],
+          "comparisons": [
+            { "vs": "Nike Dunk Low", "note": "AF1 runs slightly bigger than Dunks" },
+            { "vs": "Adidas Superstar", "note": "Similar fit — both run about 0.5 big" },
+            { "vs": "New Balance 550", "note": "NB 550 is more true to size, so size down more in AF1" }
+          ]
+        },
+        {
+          "slug": "air-max-90",
+          "name": "Nike Air Max 90",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size for most foot shapes. Narrow feet may want to size down 0.5.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "widthAvailable": ["Standard"],
+          "amazonAsin": "B07RS5PNQR",
+          "tips": [
+            "Go true to size for normal-width feet",
+            "Narrow feet: consider half size down",
+            "The toe box is slightly narrow compared to Air Force 1"
+          ],
+          "comparisons": [
+            { "vs": "Nike Air Force 1", "note": "AM90 fits more true to size than AF1" },
+            { "vs": "Nike Air Max 97", "note": "AM90 has a slightly wider toe box" }
+          ]
+        },
+        {
+          "slug": "dunk-low",
+          "name": "Nike Dunk Low",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. Some report a slightly narrow toe box, especially in leather versions.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "widthAvailable": ["Standard"],
+          "amazonAsin": "B08FYKKG3M",
+          "tips": [
+            "Go true to size",
+            "Leather versions feel tighter at first but break in",
+            "Wide feet may want to go up 0.5"
+          ],
+          "comparisons": [
+            { "vs": "Nike Air Force 1", "note": "Dunks fit slightly smaller than AF1" },
+            { "vs": "Nike SB Dunk", "note": "SB version has more padding, fits slightly tighter" }
+          ]
+        },
+        {
+          "slug": "air-jordan-1",
+          "name": "Air Jordan 1",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. High tops may feel snug initially around the ankle but break in.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "widthAvailable": ["Standard"],
+          "amazonAsin": "B0BWSV4YTF",
+          "tips": [
+            "Go true to size",
+            "High and Mid have the same length sizing",
+            "Lows have a slightly roomier feel",
+            "Break-in period: 1-2 weeks"
+          ],
+          "comparisons": [
+            { "vs": "Nike Dunk Low", "note": "Very similar fit" },
+            { "vs": "Nike Air Force 1", "note": "AJ1 fits slightly smaller" }
+          ]
+        },
+        {
+          "slug": "pegasus",
+          "name": "Nike Pegasus",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size with a comfortable, slightly roomy fit. Great for running.",
+          "fitScore": 0,
+          "category": "running",
+          "gender": ["mens", "womens"],
+          "widthAvailable": ["Standard (D)", "Wide (2E)", "Extra Wide (4E)"],
+          "amazonAsin": "B0D59BDKTN",
+          "tips": [
+            "True to size for most runners",
+            "Available in 3 widths — measure if unsure",
+            "The React foam breaks in nicely after 10-15 miles"
+          ],
+          "comparisons": [
+            { "vs": "Adidas Ultraboost", "note": "Pegasus has a slightly firmer fit" },
+            { "vs": "New Balance Fresh Foam 1080", "note": "Similar roomy feel" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adidas",
+      "name": "Adidas",
+      "logo": "/images/brands/adidas.svg",
+      "generalFit": "Adidas sizing varies more than most brands. Lifestyle shoes (Superstar, Stan Smith) run 0.5 big, while performance shoes (Ultraboost) run true to size.",
+      "sizeSystem": "EU/UK-based",
+      "widthOptions": ["Standard", "Wide"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "superstar",
+          "name": "Adidas Superstar",
+          "fit": "runs_big",
+          "fitDetail": "Runs about 0.5 size big. The shell toe creates extra room in the front.",
+          "fitScore": -0.5,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B078NMBJ4H",
+          "tips": [
+            "Size down 0.5",
+            "Shell toe adds extra length — don't worry about toe room",
+            "Break-in period is minimal, leather is soft"
+          ],
+          "comparisons": [
+            { "vs": "Nike Air Force 1", "note": "Both run similarly big" },
+            { "vs": "Adidas Stan Smith", "note": "Superstar has a wider toe box" }
+          ]
+        },
+        {
+          "slug": "samba",
+          "name": "Adidas Samba",
+          "fit": "runs_slightly_big",
+          "fitDetail": "Runs slightly big, about 0.25-0.5 size. The suede T-toe stretches a bit over time.",
+          "fitScore": -0.25,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B000G50IWI",
+          "tips": [
+            "Consider sizing down 0.5 if between sizes",
+            "The suede will stretch slightly with wear",
+            "OG version fits slightly different from Classic"
+          ],
+          "comparisons": [
+            { "vs": "Adidas Gazelle", "note": "Samba fits slightly wider" },
+            { "vs": "Nike Dunk Low", "note": "Similar length, Samba is narrower" }
+          ]
+        },
+        {
+          "slug": "ultraboost",
+          "name": "Adidas Ultraboost",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. The Primeknit upper adapts to your foot shape.",
+          "fitScore": 0,
+          "category": "running",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B0BXLKNFPS",
+          "tips": [
+            "Go true to size",
+            "Primeknit stretches to accommodate wider feet",
+            "No need to size up for wide feet — the knit adapts"
+          ],
+          "comparisons": [
+            { "vs": "Nike Pegasus", "note": "Ultraboost has a stretchier, more sock-like fit" },
+            { "vs": "New Balance 990", "note": "990 is roomier and more structured" }
+          ]
+        },
+        {
+          "slug": "stan-smith",
+          "name": "Adidas Stan Smith",
+          "fit": "runs_big",
+          "fitDetail": "Runs about 0.5 size big, similar to the Superstar.",
+          "fitScore": -0.5,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B00LPQ2EPA",
+          "tips": [
+            "Size down 0.5",
+            "Narrow shoe — wide feet should stay true to size",
+            "Leather version runs slightly tighter than the vegan version"
+          ],
+          "comparisons": [
+            { "vs": "Adidas Superstar", "note": "Stan Smith is narrower" },
+            { "vs": "Nike Air Force 1", "note": "Both run big, but AF1 is wider" }
+          ]
+        },
+        {
+          "slug": "gazelle",
+          "name": "Adidas Gazelle",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. Suede upper provides a snug but comfortable fit.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B01HLJK3QA",
+          "tips": [
+            "Go true to size",
+            "Suede stretches slightly over time",
+            "Wide feet: consider going up 0.5"
+          ],
+          "comparisons": [
+            { "vs": "Adidas Samba", "note": "Gazelle fits slightly narrower" },
+            { "vs": "Vans Old Skool", "note": "Similar fit profile" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "new-balance",
+      "name": "New Balance",
+      "logo": "/images/brands/new-balance.svg",
+      "generalFit": "New Balance is known for generous, true-to-size fits. They offer the widest range of width options in the industry (from Narrow to 6E).",
+      "sizeSystem": "US-based",
+      "widthOptions": ["Narrow (B/2A)", "Standard (D)", "Wide (2E)", "Extra Wide (4E)", "XX Wide (6E)"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "550",
+          "name": "New Balance 550",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. Retro basketball design with a structured fit.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B0BG1W57JR",
+          "tips": [
+            "Go true to size",
+            "Leather upper doesn't stretch much",
+            "Break-in period: about 1 week"
+          ],
+          "comparisons": [
+            { "vs": "Nike Dunk Low", "note": "Very similar fit" },
+            { "vs": "Nike Air Force 1", "note": "NB 550 fits more true to size" }
+          ]
+        },
+        {
+          "slug": "574",
+          "name": "New Balance 574",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size with a roomy, comfortable fit. One of NB's most generous shoes.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B07B42DF9R",
+          "tips": [
+            "True to size — one of the most consistent NB models",
+            "Available in multiple widths",
+            "Suede/mesh combo is breathable"
+          ],
+          "comparisons": [
+            { "vs": "New Balance 990", "note": "574 is slightly less structured" },
+            { "vs": "Nike Air Max 90", "note": "574 has a wider toe box" }
+          ]
+        },
+        {
+          "slug": "990",
+          "name": "New Balance 990v6",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. Premium construction with excellent arch support.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B0BRCWQ6RK",
+          "tips": [
+            "Go true to size",
+            "Best width options in the market (2A to 6E)",
+            "Premium suede/mesh — expect minimal stretch"
+          ],
+          "comparisons": [
+            { "vs": "New Balance 574", "note": "990 is more structured and supportive" },
+            { "vs": "Adidas Ultraboost", "note": "990 has a wider, more stable platform" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "converse",
+      "name": "Converse",
+      "logo": "/images/brands/converse.svg",
+      "generalFit": "Converse runs 0.5 to 1 full size big. Almost everyone should size down.",
+      "sizeSystem": "US-based",
+      "widthOptions": ["Standard only"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "chuck-taylor",
+          "name": "Converse Chuck Taylor All Star",
+          "fit": "runs_big",
+          "fitDetail": "Runs 0.5 to 1 full size big. This is the most commonly mis-sized shoe on the market.",
+          "fitScore": -1.0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens", "kids"],
+          "amazonAsin": "B000OLXNPE",
+          "tips": [
+            "Size down at least 0.5, many go down a full size",
+            "Canvas stretches over time — start snug",
+            "No arch support — consider insoles",
+            "Narrow shoe — wide feet may need to stay closer to true size"
+          ],
+          "comparisons": [
+            { "vs": "Vans Old Skool", "note": "Chucks run much bigger than Vans" },
+            { "vs": "Nike Air Force 1", "note": "Both run big, but Chucks run even bigger" }
+          ]
+        },
+        {
+          "slug": "chuck-70",
+          "name": "Converse Chuck 70",
+          "fit": "runs_big",
+          "fitDetail": "Runs about 0.5 to 1 size big, similar to regular Chuck Taylor but with slightly more cushioning.",
+          "fitScore": -0.75,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B07CXKV16G",
+          "tips": [
+            "Size down 0.5 to 1 full size",
+            "Better cushioning than regular Chucks",
+            "Canvas is thicker — less stretch than regular Chucks"
+          ],
+          "comparisons": [
+            { "vs": "Chuck Taylor All Star", "note": "Chuck 70 fits very slightly tighter due to thicker canvas" },
+            { "vs": "Vans Sk8-Hi", "note": "Chuck 70 runs bigger" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vans",
+      "name": "Vans",
+      "logo": "/images/brands/vans.svg",
+      "generalFit": "Vans runs true to size for most models. The canvas upper provides a snug but comfortable fit.",
+      "sizeSystem": "US-based",
+      "widthOptions": ["Standard", "Wide (select models)"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "old-skool",
+          "name": "Vans Old Skool",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to size. Consistent and reliable fit.",
+          "fitScore": 0,
+          "category": "lifestyle",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B000K6AJK4",
+          "tips": [
+            "Go true to size",
+            "Canvas stretches slightly with wear",
+            "Suede/canvas combo is durable"
+          ],
+          "comparisons": [
+            { "vs": "Converse Chuck Taylor", "note": "Old Skool is more true to size — Chucks run bigger" },
+            { "vs": "Nike Dunk Low", "note": "Very similar fit" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dr-martens",
+      "name": "Dr. Martens",
+      "logo": "/images/brands/dr-martens.svg",
+      "generalFit": "Dr. Martens use UK sizing and only come in whole sizes. They run true to UK size but require significant break-in.",
+      "sizeSystem": "UK-based",
+      "widthOptions": ["Standard only"],
+      "affiliateTag": "findmyshoe-20",
+      "models": [
+        {
+          "slug": "1460",
+          "name": "Dr. Martens 1460",
+          "fit": "true_to_size",
+          "fitDetail": "Runs true to UK size. Only whole sizes — round down if between sizes. Expect a painful break-in period.",
+          "fitScore": 0,
+          "category": "boots",
+          "gender": ["mens", "womens"],
+          "amazonAsin": "B001901YNI",
+          "tips": [
+            "Use UK sizing, not US",
+            "Between sizes? Size DOWN (they stretch)",
+            "Break-in period: 2-4 weeks of regular wear",
+            "Wonder Balsam helps soften the leather faster",
+            "Wear thick socks during break-in"
+          ],
+          "comparisons": [
+            { "vs": "Timberland 6-inch", "note": "Docs are narrower, Timberlands fit wider" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import ModelCard from '../../components/ModelCard.astro';
+import brandsData from '../../data/brands.json';
+
+const brand = brandsData.brands.find(b => b.slug === 'nike')!;
+---
+<BaseLayout title="Nike Shoe Size Guide — All Models (2026)" description="Nike sizing guide for all popular models. Find out if Nike Air Force 1, Dunk Low, Air Jordan 1, and more run true to size, big, or small.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Brands", href: "/brands/nike/"},
+      {label: "Nike", href: "/brands/nike/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nike Shoe Size Guide</h1>
+    <p class="text-gray-600 mb-8">{brand.generalFit}</p>
+
+    <!-- General Fit Info -->
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">Nike Sizing Overview</p>
+      <ul class="mt-2 space-y-1 text-gray-700 text-sm">
+        <li><strong>Size System:</strong> {brand.sizeSystem}</li>
+        <li><strong>Width Options:</strong> {brand.widthOptions.join(', ')}</li>
+        <li><strong>Models Covered:</strong> {brand.models.length}</li>
+      </ul>
+    </div>
+
+    <!-- Model Cards -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">All Nike Models</h2>
+    <div class="grid md:grid-cols-2 gap-4 mb-10">
+      {brand.models.map(model => (
+        <ModelCard brandSlug={brand.slug} model={model} />
+      ))}
+    </div>
+
+    <!-- Width Options -->
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Nike Width Options</h2>
+      <p class="text-gray-600 mb-4">Nike offers multiple width options on select models, especially running shoes:</p>
+      <div class="grid grid-cols-3 gap-3">
+        {brand.widthOptions.map(width => (
+          <div class="bg-gray-50 rounded-lg p-3 text-center border">
+            <span class="font-medium text-gray-900">{width}</span>
+          </div>
+        ))}
+      </div>
+      <p class="text-sm text-gray-500 mt-3">Not all models come in all widths. Running shoes like Pegasus offer the most width options.</p>
+    </div>
+
+    <!-- Pro Tips -->
+    <div class="mb-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Nike Sizing Pro Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Air Force 1 is Nike's most commonly oversized shoe — almost everyone should size down 0.5.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Nike running shoes (Pegasus, Vomero) tend to run true to size with generous toe boxes.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Dunk Low and Air Jordan 1 fit very similarly — both true to size.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Nike uses US sizing as their primary system. UK and EU sizes are converted from US.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <a href="/shoe-size-chart/mens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Full conversion table</span>
+      </a>
+      <a href="/brands/adidas/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Adidas Size Guide</span>
+        <span class="block text-sm text-gray-500 mt-1">Compare with Adidas fit</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

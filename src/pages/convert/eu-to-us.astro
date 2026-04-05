@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import ConverterWidget from '../../components/ConverterWidget.astro';
+import conversionData from '../../data/conversion-tables.json';
+---
+<BaseLayout title="EU to US Shoe Size Chart & Converter (2026)" description="Convert European (EU) shoe sizes to US sizes for men and women. Instant converter plus full size chart with cm measurements.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Converters", href: "/convert/eu-to-us/"},
+      {label: "EU to US", href: "/convert/eu-to-us/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">EU to US Shoe Size Converter</h1>
+    <p class="text-gray-600 mb-8">Convert European shoe sizes to US sizes. Remember that EU sizes are unisex, but US sizes differ between men and women — an EU 42 is about a US men's 9 or a US women's 10.5.</p>
+
+    <!-- Mini Converter -->
+    <div class="mb-10">
+      <ConverterWidget />
+    </div>
+
+    <!-- Gender Tabs -->
+    <div class="mb-6">
+      <div class="flex border-b border-gray-200" id="gender-tabs">
+        <button class="px-6 py-3 font-medium text-[#1a73e8] border-b-2 border-[#1a73e8]" data-tab="mens">Men's</button>
+        <button class="px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="womens">Women's</button>
+      </div>
+    </div>
+
+    <!-- Men's Table -->
+    <div id="tab-mens">
+      <SizeTable
+        data={conversionData.mens}
+        columns={[
+          {key: "eu", label: "EU"},
+          {key: "us", label: "US"},
+          {key: "uk", label: "UK"},
+          {key: "cm", label: "CM"}
+        ]}
+        title="Men's EU to US Size Chart"
+      />
+    </div>
+
+    <!-- Women's Table -->
+    <div id="tab-womens" class="hidden">
+      <SizeTable
+        data={conversionData.womens}
+        columns={[
+          {key: "eu", label: "EU"},
+          {key: "us", label: "US"},
+          {key: "uk", label: "UK"},
+          {key: "cm", label: "CM"}
+        ]}
+        title="Women's EU to US Size Chart"
+      />
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Quick Reference</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          {eu: "38", us: "6"}, {eu: "39", us: "6.5"}, {eu: "40", us: "7"}, {eu: "41", us: "8"},
+          {eu: "42", us: "9"}, {eu: "43", us: "9.5"}, {eu: "44", us: "10.5"}, {eu: "45", us: "11.5"},
+        ].map(item => (
+          <div class="bg-gray-50 rounded-lg p-3 text-center border">
+            <span class="text-sm text-gray-500">EU {item.eu}</span>
+            <span class="block text-lg font-bold text-gray-900">US {item.us} (Men's)</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">EU to US Conversion Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>EU sizes are gender-neutral. When converting to US, you must specify men's or women's.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>An EU 42 is approximately US men's 9 or US women's 10.5.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Italian and French brands often use EU sizing. Always double-check with the brand's own chart.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Conversions -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Related Conversions</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <a href="/convert/us-to-eu/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">US to EU</span>
+        </a>
+        <a href="/convert/uk-to-us/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">UK to US</span>
+        </a>
+        <a href="/convert/jp-to-us/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">JP to US</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#gender-tabs button');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach(t => {
+          t.classList.remove('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+          t.classList.add('text-gray-500');
+        });
+        tab.classList.add('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+        tab.classList.remove('text-gray-500');
+        document.getElementById('tab-mens')!.classList.toggle('hidden', target !== 'mens');
+        document.getElementById('tab-womens')!.classList.toggle('hidden', target !== 'womens');
+      });
+    });
+  </script>
+</BaseLayout>

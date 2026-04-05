@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConverterWidget from '../components/ConverterWidget.astro';
+import BrandCard from '../components/BrandCard.astro';
+import brandsData from '../data/brands.json';
+---
+<BaseLayout title="Find Your Perfect Shoe Size — Size Charts, Brand Fit Guides & Smart Converter" description="Free shoe size converter and charts for US, UK, EU, and Japan sizes. Brand-specific fit guides for Nike, Adidas, New Balance, Converse & more.">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-blue-50 to-white py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Find Your Perfect Shoe Size</h1>
+      <p class="text-xl text-gray-600 mb-8">Size charts, brand fit guides & smart converter for US, UK, EU, and Japan sizes</p>
+      <div id="converter">
+        <ConverterWidget />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="py-8 bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/shoe-size-chart/mens/" class="px-6 py-3 bg-gray-100 rounded-full hover:bg-primary hover:text-white transition font-medium">Men's Sizes</a>
+        <a href="/shoe-size-chart/womens/" class="px-6 py-3 bg-gray-100 rounded-full hover:bg-primary hover:text-white transition font-medium">Women's Sizes</a>
+        <a href="/shoe-size-chart/kids/" class="px-6 py-3 bg-gray-100 rounded-full hover:bg-primary hover:text-white transition font-medium">Kids' Sizes</a>
+        <a href="/brands/nike/" class="px-6 py-3 bg-gray-100 rounded-full hover:bg-primary hover:text-white transition font-medium">Brand Fit Guides</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Conversions -->
+  <section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Popular Conversions</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {[
+          {href: "/convert/us-to-eu/", label: "US to EU"},
+          {href: "/convert/eu-to-us/", label: "EU to US"},
+          {href: "/convert/us-to-uk/", label: "US to UK"},
+          {href: "/convert/uk-to-us/", label: "UK to US"},
+          {href: "/convert/jp-to-us/", label: "JP to US"},
+          {href: "/convert/cm-to-us/", label: "CM to US"},
+        ].map(item => (
+          <a href={item.href} class="block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 hover:border-primary border border-gray-200 text-center transition">
+            <span class="text-lg font-semibold text-gray-800">{item.label}</span>
+            <span class="block text-sm text-gray-500 mt-1">Size Chart & Converter</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Fit Guides -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Brand Fit Guides</h2>
+      <p class="text-gray-600 text-center mb-8">Does your shoe run big or small? Check our brand-specific fit guides.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {brandsData.brands.map(brand => (
+          <BrandCard name={brand.name} slug={brand.slug} generalFit={brand.generalFit} modelCount={brand.models.length} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Models Quick Answers -->
+  <section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Quick Fit Check</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {[
+          {name: "Nike Air Force 1", fit: "Runs 0.5 big — size down", badge: "runs_big", href: "/brands/nike/air-force-1/"},
+          {name: "Converse Chuck Taylor", fit: "Runs 1 size big — definitely size down", badge: "runs_big", href: "/brands/converse/chuck-taylor/"},
+          {name: "Adidas Ultraboost", fit: "True to size", badge: "true_to_size", href: "/brands/adidas/ultraboost/"},
+          {name: "New Balance 550", fit: "True to size", badge: "true_to_size", href: "/brands/new-balance/550/"},
+          {name: "Adidas Samba", fit: "Runs slightly big — consider 0.5 down", badge: "runs_big", href: "/brands/adidas/samba/"},
+          {name: "Nike Dunk Low", fit: "True to size", badge: "true_to_size", href: "/brands/nike/dunk-low/"},
+          {name: "Vans Old Skool", fit: "True to size", badge: "true_to_size", href: "/brands/vans/old-skool/"},
+          {name: "Dr. Martens 1460", fit: "True to UK size — size down if between", badge: "true_to_size", href: "/brands/dr-martens/1460/"},
+        ].map(item => (
+          <a href={item.href} class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-blue-50 border border-gray-200 transition">
+            <div>
+              <span class="font-semibold text-gray-900">{item.name}</span>
+              <span class="block text-sm text-gray-600">{item.fit}</span>
+            </div>
+            <span class={`px-3 py-1 rounded-full text-xs font-medium ${item.badge === 'runs_big' ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}`}>
+              {item.badge === 'runs_big' ? 'Runs Big' : 'True to Size'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizing Tips -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Shoe Sizing Tips</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-lg border">
+          <h3 class="font-semibold text-lg mb-2">Measure Your Feet at Home</h3>
+          <p class="text-gray-600 text-sm">Stand on paper, trace your foot, and measure from heel to longest toe in cm. Compare to our size charts for the most accurate fit.</p>
+          <a href="/guides/how-to-measure-shoe-size/" class="text-primary font-medium text-sm mt-2 inline-block hover:underline">Read full guide &rarr;</a>
+        </div>
+        <div class="bg-white p-6 rounded-lg border">
+          <h3 class="font-semibold text-lg mb-2">Wide Feet?</h3>
+          <p class="text-gray-600 text-sm">If you have wide feet, look for brands that offer width options. New Balance offers up to 6E width. Check our width guide for details.</p>
+          <a href="/guides/wide-vs-narrow-feet/" class="text-primary font-medium text-sm mt-2 inline-block hover:underline">Read width guide &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

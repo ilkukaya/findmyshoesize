@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../../components/BreadcrumbNav.astro';
+import FitScore from '../../../components/FitScore.astro';
+import SizeTable from '../../../components/SizeTable.astro';
+import brandsData from '../../../data/brands.json';
+import conversionData from '../../../data/conversion-tables.json';
+
+const brand = brandsData.brands.find(b => b.slug === 'adidas')!;
+const model = brand.models.find(m => m.slug === 'ultraboost')!;
+
+const fitLabel = model.fitScore < 0 ? 'Runs Big' : model.fitScore > 0 ? 'Runs Small' : 'True to Size';
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": `Does the ${model.name} run true to size?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": model.fitDetail
+      }
+    },
+    {
+      "@type": "Question",
+      "name": `Should I size up or down in ${model.name}?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": model.tips[0]
+      }
+    }
+  ]
+});
+---
+<BaseLayout
+  title={`${model.name} Size Guide — True to Size? (2026)`}
+  description={`Does the ${model.name} run big or small? Our fit guide covers sizing tips, width advice, and comparisons. Find your perfect size.`}
+  schema={faqSchema}
+>
+  <BreadcrumbNav items={[
+    {label: "Home", href: "/"},
+    {label: brand.name, href: `/brands/${brand.slug}/`},
+    {label: model.name, href: `/brands/${brand.slug}/${model.slug}/`}
+  ]} />
+
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{model.name} Sizing Guide — Does It Run True to Size?</h1>
+
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">Quick Answer: The {model.name} <span class={model.fitScore === 0 ? 'text-green-600' : 'text-orange-600'}>{fitLabel.toLowerCase()}</span>.</p>
+      <p class="text-gray-700 mt-1">{model.fitDetail}</p>
+    </div>
+
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Fit Score</h2>
+      <FitScore score={model.fitScore} label={fitLabel} />
+    </div>
+
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Sizing Tips</h2>
+      <ul class="space-y-2">
+        {model.tips.map(tip => (
+          <li class="flex items-start gap-2">
+            <span class="text-[#1a73e8] mt-1">&#10003;</span>
+            <span class="text-gray-700">{tip}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {model.comparisons && model.comparisons.length > 0 && (
+      <div class="mb-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-3">How It Compares</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="text-left p-3 font-semibold">vs.</th>
+                <th class="text-left p-3 font-semibold">Comparison</th>
+              </tr>
+            </thead>
+            <tbody>
+              {model.comparisons.map((comp, i) => (
+                <tr class={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                  <td class="p-3 font-medium text-gray-900">{comp.vs}</td>
+                  <td class="p-3 text-gray-700">{comp.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">{model.name} Size Chart</h2>
+      <p class="text-gray-600 mb-4 text-sm">Men's sizes shown. {model.fitScore !== 0 ? `Remember: this shoe ${fitLabel.toLowerCase()}, so adjust accordingly.` : ''}</p>
+      <SizeTable
+        data={conversionData.mens}
+        columns={[
+          {key: "us", label: "US"},
+          {key: "uk", label: "UK"},
+          {key: "eu", label: "EU"},
+          {key: "cm", label: "CM"}
+        ]}
+      />
+    </div>
+
+    <div class="mb-8 bg-green-50 border border-green-200 rounded-lg p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">Shop {model.name} in Your Size</h2>
+      <div class="flex flex-wrap gap-4">
+        <a href={`https://www.amazon.com/dp/${model.amazonAsin}?tag=${brand.affiliateTag}`} target="_blank" rel="noopener noreferrer nofollow" class="inline-flex items-center px-6 py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-lg transition">
+          Shop on Amazon
+        </a>
+      </div>
+      <p class="text-xs text-gray-500 mt-3">As an Amazon Associate, we earn from qualifying purchases.</p>
+    </div>
+
+    <div class="mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-3">More {brand.name} Models</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {brand.models.filter(m => m.slug !== model.slug).map(m => (
+          <a href={`/brands/${brand.slug}/${m.slug}/`} class="p-3 bg-gray-50 rounded-lg hover:bg-blue-50 border text-center transition">
+            <span class="font-medium text-gray-900 block">{m.name}</span>
+            <span class={`text-xs ${m.fitScore === 0 ? 'text-green-600' : 'text-orange-600'}`}>
+              {m.fitScore < 0 ? 'Runs Big' : m.fitScore > 0 ? 'Runs Small' : 'True to Size'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

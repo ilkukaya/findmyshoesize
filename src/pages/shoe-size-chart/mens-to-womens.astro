@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+
+const crossGenderData = [
+  { mens_us: "5", womens_us: "6.5", eu: "37.5", uk_mens: "4.5", uk_womens: "4.5", cm: 23.5 },
+  { mens_us: "5.5", womens_us: "7", eu: "38", uk_mens: "5", uk_womens: "5", cm: 24.0 },
+  { mens_us: "6", womens_us: "7.5", eu: "38.5", uk_mens: "5.5", uk_womens: "5.5", cm: 24.5 },
+  { mens_us: "6.5", womens_us: "8", eu: "39", uk_mens: "6", uk_womens: "6", cm: 25.0 },
+  { mens_us: "7", womens_us: "8.5", eu: "40", uk_mens: "6", uk_womens: "6.5", cm: 25.5 },
+  { mens_us: "7.5", womens_us: "9", eu: "40.5", uk_mens: "6.5", uk_womens: "7", cm: 26.0 },
+  { mens_us: "8", womens_us: "9.5", eu: "41", uk_mens: "7", uk_womens: "7.5", cm: 26.5 },
+  { mens_us: "8.5", womens_us: "10", eu: "42", uk_mens: "7.5", uk_womens: "8", cm: 27.0 },
+  { mens_us: "9", womens_us: "10.5", eu: "42.5", uk_mens: "8", uk_womens: "8.5", cm: 27.5 },
+  { mens_us: "9.5", womens_us: "11", eu: "43", uk_mens: "8.5", uk_womens: "9", cm: 28.0 },
+  { mens_us: "10", womens_us: "11.5", eu: "44", uk_mens: "9", uk_womens: "9.5", cm: 28.5 },
+  { mens_us: "10.5", womens_us: "12", eu: "44.5", uk_mens: "9.5", uk_womens: "10", cm: 29.0 },
+];
+---
+<BaseLayout title="Men's to Women's Shoe Size Conversion Chart (2026)" description="Convert men's shoe sizes to women's and vice versa. The simple rule: add 1.5 to a men's US size to get the women's US equivalent. Full conversion table included.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Shoe Size Charts", href: "/shoe-size-chart/mens/"},
+      {label: "Men's to Women's", href: "/shoe-size-chart/mens-to-womens/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Men's to Women's Shoe Size Conversion</h1>
+
+    <!-- Quick Rule -->
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">The 1.5 Size Rule</p>
+      <p class="text-gray-700 mt-1">Women's US sizes are 1.5 sizes higher than men's US sizes for the same foot length. To convert:</p>
+      <ul class="mt-2 space-y-1 text-gray-700">
+        <li><strong>Men's to Women's:</strong> Add 1.5 (e.g., Men's 8 = Women's 9.5)</li>
+        <li><strong>Women's to Men's:</strong> Subtract 1.5 (e.g., Women's 9 = Men's 7.5)</li>
+      </ul>
+    </div>
+
+    <p class="text-gray-600 mb-8">This conversion applies to US sizing only. UK and EU sizes are either unisex or have their own gender-specific charts. The table below shows the full side-by-side comparison.</p>
+
+    <SizeTable
+      data={crossGenderData}
+      columns={[
+        {key: "mens_us", label: "Men's US"},
+        {key: "womens_us", label: "Women's US"},
+        {key: "eu", label: "EU"},
+        {key: "cm", label: "CM"}
+      ]}
+      title="Men's to Women's Conversion Table"
+    />
+
+    <!-- When to Use -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">When You Need This Conversion</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span><strong>Unisex shoes:</strong> Some brands only list men's sizes. Add 1.5 for the women's equivalent.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span><strong>Buying across genders:</strong> Want men's sneakers but usually wear women's sizes? Use this chart.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span><strong>EU sizes are the same:</strong> An EU 42 is an EU 42 regardless of gender label.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Links -->
+    <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <a href="/shoe-size-chart/mens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Men's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Full US, UK, EU, JP table</span>
+      </a>
+      <a href="/shoe-size-chart/womens/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition">
+        <span class="font-semibold text-gray-900">Women's Size Chart</span>
+        <span class="block text-sm text-gray-500 mt-1">Full US, UK, EU, JP table</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

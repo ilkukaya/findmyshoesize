@@ -1,0 +1,156 @@
+---
+// No props needed - self-contained converter widget
+---
+
+<div id="converter" class="bg-white rounded-xl shadow-lg border border-gray-200 p-6 max-w-xl mx-auto">
+  <h2 class="text-xl font-bold text-gray-900 mb-4">Shoe Size Converter</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+    <!-- Gender -->
+    <div>
+      <label for="conv-gender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+      <select id="conv-gender" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1a73e8] focus:border-[#1a73e8] outline-none">
+        <option value="mens">Men's</option>
+        <option value="womens">Women's</option>
+      </select>
+    </div>
+
+    <!-- From System -->
+    <div>
+      <label for="conv-from" class="block text-sm font-medium text-gray-700 mb-1">From</label>
+      <select id="conv-from" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1a73e8] focus:border-[#1a73e8] outline-none">
+        <option value="US">US</option>
+        <option value="UK">UK</option>
+        <option value="EU">EU</option>
+        <option value="JP">JP (cm)</option>
+        <option value="CM">CM</option>
+      </select>
+    </div>
+
+    <!-- Size -->
+    <div>
+      <label for="conv-size" class="block text-sm font-medium text-gray-700 mb-1">Size</label>
+      <select id="conv-size" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1a73e8] focus:border-[#1a73e8] outline-none">
+        <option value="">Select size</option>
+      </select>
+    </div>
+
+    <!-- To System -->
+    <div>
+      <label for="conv-to" class="block text-sm font-medium text-gray-700 mb-1">To</label>
+      <select id="conv-to" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1a73e8] focus:border-[#1a73e8] outline-none">
+        <option value="US">US</option>
+        <option value="UK">UK</option>
+        <option value="EU">EU</option>
+        <option value="JP">JP (cm)</option>
+        <option value="CM">CM</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="conv-result" class="mt-4 p-4 bg-blue-50 rounded-lg text-center min-h-[3.5rem] flex items-center justify-center">
+    <span class="text-gray-500 text-sm">Select a size to convert</span>
+  </div>
+</div>
+
+<script>
+  const conversionData = {
+    mens: [
+      { US: "6",    UK: "5.5",  EU: "38.5", JP: "24",   CM: "24.0" },
+      { US: "6.5",  UK: "6",    EU: "39",   JP: "24.5", CM: "24.5" },
+      { US: "7",    UK: "6.5",  EU: "40",   JP: "25",   CM: "25.0" },
+      { US: "7.5",  UK: "7",    EU: "40.5", JP: "25.5", CM: "25.5" },
+      { US: "8",    UK: "7.5",  EU: "41",   JP: "26",   CM: "26.0" },
+      { US: "8.5",  UK: "8",    EU: "42",   JP: "26.5", CM: "26.5" },
+      { US: "9",    UK: "8.5",  EU: "42.5", JP: "27",   CM: "27.0" },
+      { US: "9.5",  UK: "9",    EU: "43",   JP: "27.5", CM: "27.5" },
+      { US: "10",   UK: "9.5",  EU: "44",   JP: "28",   CM: "28.0" },
+      { US: "10.5", UK: "10",   EU: "44.5", JP: "28.5", CM: "28.5" },
+      { US: "11",   UK: "10.5", EU: "45",   JP: "29",   CM: "29.0" },
+      { US: "11.5", UK: "11",   EU: "45.5", JP: "29.5", CM: "29.5" },
+      { US: "12",   UK: "11.5", EU: "46",   JP: "30",   CM: "30.0" },
+      { US: "13",   UK: "12.5", EU: "47.5", JP: "31",   CM: "31.0" },
+      { US: "14",   UK: "13.5", EU: "48.5", JP: "32",   CM: "32.0" },
+      { US: "15",   UK: "14.5", EU: "49.5", JP: "33",   CM: "33.0" },
+    ],
+    womens: [
+      { US: "5",    UK: "3",    EU: "35.5", JP: "22",   CM: "22.0" },
+      { US: "5.5",  UK: "3.5",  EU: "36",   JP: "22.5", CM: "22.5" },
+      { US: "6",    UK: "4",    EU: "36.5", JP: "23",   CM: "23.0" },
+      { US: "6.5",  UK: "4.5",  EU: "37",   JP: "23.5", CM: "23.5" },
+      { US: "7",    UK: "5",    EU: "37.5", JP: "24",   CM: "24.0" },
+      { US: "7.5",  UK: "5.5",  EU: "38",   JP: "24.5", CM: "24.5" },
+      { US: "8",    UK: "6",    EU: "38.5", JP: "25",   CM: "25.0" },
+      { US: "8.5",  UK: "6.5",  EU: "39",   JP: "25.5", CM: "25.5" },
+      { US: "9",    UK: "7",    EU: "40",   JP: "26",   CM: "26.0" },
+      { US: "9.5",  UK: "7.5",  EU: "40.5", JP: "26.5", CM: "26.5" },
+      { US: "10",   UK: "8",    EU: "41",   JP: "27",   CM: "27.0" },
+      { US: "10.5", UK: "8.5",  EU: "42",   JP: "27.5", CM: "27.5" },
+      { US: "11",   UK: "9",    EU: "42.5", JP: "28",   CM: "28.0" },
+      { US: "12",   UK: "10",   EU: "44",   JP: "29",   CM: "29.0" },
+    ],
+  };
+
+  function initConverter() {
+    const genderEl = document.getElementById('conv-gender') as HTMLSelectElement;
+    const fromEl = document.getElementById('conv-from') as HTMLSelectElement;
+    const sizeEl = document.getElementById('conv-size') as HTMLSelectElement;
+    const toEl = document.getElementById('conv-to') as HTMLSelectElement;
+    const resultEl = document.getElementById('conv-result') as HTMLElement;
+
+    function populateSizes() {
+      const gender = genderEl.value as 'mens' | 'womens';
+      const fromSystem = fromEl.value;
+      const rows = conversionData[gender];
+
+      sizeEl.innerHTML = '<option value="">Select size</option>';
+      rows.forEach((row: Record<string, string>) => {
+        const opt = document.createElement('option');
+        opt.value = row[fromSystem];
+        opt.textContent = row[fromSystem];
+        sizeEl.appendChild(opt);
+      });
+
+      convert();
+    }
+
+    function convert() {
+      const gender = genderEl.value as 'mens' | 'womens';
+      const fromSystem = fromEl.value;
+      const toSystem = toEl.value;
+      const sizeValue = sizeEl.value;
+
+      if (!sizeValue) {
+        resultEl.innerHTML = '<span class="text-gray-500 text-sm">Select a size to convert</span>';
+        return;
+      }
+
+      const rows = conversionData[gender];
+      const match = rows.find((row: Record<string, string>) => row[fromSystem] === sizeValue);
+
+      if (match) {
+        const result = (match as Record<string, string>)[toSystem];
+        resultEl.innerHTML = `
+          <div>
+            <span class="text-sm text-gray-600">${fromSystem} ${sizeValue} =</span>
+            <span class="text-2xl font-bold text-[#1a73e8] ml-2">${toSystem} ${result}</span>
+          </div>
+        `;
+      } else {
+        resultEl.innerHTML = '<span class="text-red-500 text-sm">Size not found</span>';
+      }
+    }
+
+    genderEl.addEventListener('change', populateSizes);
+    fromEl.addEventListener('change', populateSizes);
+    sizeEl.addEventListener('change', convert);
+    toEl.addEventListener('change', convert);
+
+    // Set "To" default to UK
+    toEl.value = 'UK';
+    populateSizes();
+  }
+
+  initConverter();
+</script>

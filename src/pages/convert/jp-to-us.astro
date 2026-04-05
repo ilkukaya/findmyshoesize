@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import ConverterWidget from '../../components/ConverterWidget.astro';
+import conversionData from '../../data/conversion-tables.json';
+---
+<BaseLayout title="JP to US Shoe Size Chart & Converter (2026)" description="Convert Japanese (JP/cm) shoe sizes to US sizes for men and women. JP sizes are based on foot length in centimeters. Full conversion chart included.">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <BreadcrumbNav items={[
+      {label: "Home", href: "/"},
+      {label: "Converters", href: "/convert/jp-to-us/"},
+      {label: "JP to US", href: "/convert/jp-to-us/"}
+    ]} />
+
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">JP to US Shoe Size Converter</h1>
+    <p class="text-gray-600 mb-8">Convert Japanese shoe sizes to US sizes. Japanese (JP) sizing is based on foot length in centimeters, making it one of the most straightforward systems. A JP 27 means the shoe fits a 27 cm foot.</p>
+
+    <!-- Mini Converter -->
+    <div class="mb-10">
+      <ConverterWidget />
+    </div>
+
+    <!-- Quick Rule -->
+    <div class="bg-blue-50 border-l-4 border-[#1a73e8] p-6 rounded-r-lg mb-8">
+      <p class="text-lg font-semibold text-gray-900">How JP Sizing Works</p>
+      <p class="text-gray-700 mt-1">JP sizes equal your foot length in centimeters. Measure your foot and that number is your JP size. Then use the chart below to convert to US.</p>
+    </div>
+
+    <!-- Gender Tabs -->
+    <div class="mb-6">
+      <div class="flex border-b border-gray-200" id="gender-tabs">
+        <button class="px-6 py-3 font-medium text-[#1a73e8] border-b-2 border-[#1a73e8]" data-tab="mens">Men's</button>
+        <button class="px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="womens">Women's</button>
+      </div>
+    </div>
+
+    <div id="tab-mens">
+      <SizeTable
+        data={conversionData.mens}
+        columns={[
+          {key: "jp", label: "JP (cm)"},
+          {key: "us", label: "US"},
+          {key: "eu", label: "EU"},
+          {key: "uk", label: "UK"}
+        ]}
+        title="Men's JP to US Size Chart"
+      />
+    </div>
+
+    <div id="tab-womens" class="hidden">
+      <SizeTable
+        data={conversionData.womens}
+        columns={[
+          {key: "jp", label: "JP (cm)"},
+          {key: "us", label: "US"},
+          {key: "eu", label: "EU"},
+          {key: "uk", label: "UK"}
+        ]}
+        title="Women's JP to US Size Chart"
+      />
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Quick Reference</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          {jp: "25", us: "7"}, {jp: "26", us: "8"}, {jp: "27", us: "9"}, {jp: "28", us: "10"},
+          {jp: "29", us: "11"}, {jp: "30", us: "12"}, {jp: "31", us: "13"}, {jp: "32", us: "14"},
+        ].map(item => (
+          <div class="bg-gray-50 rounded-lg p-3 text-center border">
+            <span class="text-sm text-gray-500">JP {item.jp}</span>
+            <span class="block text-lg font-bold text-gray-900">US {item.us} (Men's)</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">JP to US Conversion Tips</h2>
+      <ul class="space-y-3 text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>JP sizes are the most intuitive — they equal your foot length in cm.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>Japanese brands like ASICS and Onitsuka Tiger use JP sizing natively.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#1a73e8] font-bold">&#10003;</span>
+          <span>For men's US: roughly JP - 18 = US size (e.g., JP 27 = US 9).</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Related Conversions -->
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Related Conversions</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <a href="/convert/us-to-eu/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">US to EU</span>
+        </a>
+        <a href="/convert/us-to-uk/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">US to UK</span>
+        </a>
+        <a href="/convert/eu-to-us/" class="block p-4 bg-gray-50 rounded-lg border hover:bg-blue-50 transition text-center">
+          <span class="font-semibold text-gray-900">EU to US</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('#gender-tabs button');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach(t => {
+          t.classList.remove('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+          t.classList.add('text-gray-500');
+        });
+        tab.classList.add('text-[#1a73e8]', 'border-b-2', 'border-[#1a73e8]');
+        tab.classList.remove('text-gray-500');
+        document.getElementById('tab-mens')!.classList.toggle('hidden', target !== 'mens');
+        document.getElementById('tab-womens')!.classList.toggle('hidden', target !== 'womens');
+      });
+    });
+  </script>
+</BaseLayout>
